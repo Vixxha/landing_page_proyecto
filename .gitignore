@@ -1,0 +1,8 @@
+node_modules/
+source/node_modules/
+source/.next/
+source/out/
+*.tsbuildinfo
+.netlify/
+.env*
+!.env.example
