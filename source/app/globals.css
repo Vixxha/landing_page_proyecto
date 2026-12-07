@@ -26,3 +26,14 @@
 .family-note>svg,.family-note strong{color:var(--ink)}
 .form-card{background:#fff;box-shadow:0 12px 40px #183f350a}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.button:hover{transform:none}}
+
+.card-scanner{display:grid;gap:10px;margin:0 0 19px}
+.scanner-actions{display:flex;flex-wrap:wrap;gap:8px}
+.scanner-actions button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #d3ddd3;border-radius:9px;background:#f6f9f5;color:#234e43;font:600 13px/1.25 Geist,Arial,sans-serif;cursor:pointer}
+.scanner-actions button:hover{background:#eaf1ea}
+.scanner-actions input[hidden]{display:none}
+.scanner-message{margin:0;color:#405f55;font-size:13px}
+.card-camera{position:relative;height:clamp(15rem,52dvh,29rem);overflow:hidden;border-radius:10px;background:#13211e}
+.card-camera video{display:block;width:100%;height:100%;object-fit:contain}
+.card-camera span{position:absolute;inset:22% 10%;border:2px dashed #fffd;border-radius:10px;pointer-events:none;box-shadow:0 0 0 100vmax #061b162f}
+.form-fields textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #d3ddd3;border-radius:8px;background:#fff;font:inherit;color:var(--ink);resize:vertical}

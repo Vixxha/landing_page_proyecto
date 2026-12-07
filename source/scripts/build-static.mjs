@@ -13,10 +13,11 @@ const localFiles={name:'checkout-files',setup(builder){
   if(!args.path.startsWith('.')&&!args.path.match(/^[A-Z]:/i)&&args.kind!=='entry-point'){
    if(builder.initialOptions.platform==='node')return {path:args.path,external:true};
    if(args.path==='lucide-react')return {path:resolve('node_modules/lucide-react/dist/esm/lucide-react.js'),namespace:'checkout'};
+   if(args.path==='@zxing/browser'||args.path==='@zxing/library')return {path:resolve('node_modules',args.path,'esm/index.js'),namespace:'checkout'};
    return {path:createRequire(resolve(base,'package.json')).resolve(args.path),namespace:'checkout'};
   }
   const target=resolve(base,args.path);
-  for(const candidate of [target,...['.tsx','.ts','.mjs','.js','.css','.json'].map(x=>target+x)]){
+  for(const candidate of [target,...['.tsx','.ts','.mjs','.js','.css','.json'].map(x=>target+x),resolve(target,'index.js')]){
    try {if((await stat(candidate)).isFile())return {path:candidate,namespace:'checkout'};}catch{}
   }
   throw new Error('Cannot resolve '+args.path);
@@ -31,7 +32,7 @@ const { default: Page } = await import(pathToFileURL(resolve('out/page-render.mj
 const { createElement } = await import('react');
 const { renderToString } = await import('react-dom/server');
 const html = renderToString(createElement(Page));
-await writeFile('out/index.html',`<!doctype html><html lang="es-CL"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#234e43"><meta name="description" content="Inscribe a tus hijos e hijas en el programa municipal de Navidad de La Florida."><title>Navidad en familia | La Florida</title><link rel="stylesheet" href="/assets/site.css"></head><body><div id="app">${html}</div><script type="module" src="/assets/site.js"></script></body></html>`);
+await writeFile('out/index.html',`<!doctype html><html lang="es-CL"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#234e43"><meta name="description" content="Inscribe a tus hijos e hijas en el programa municipal de Navidad de San Joaquín."><title>Navidad en familia | San Joaquín</title><link rel="stylesheet" href="/assets/site.css"></head><body><div id="app">${html}</div><script type="module" src="/assets/site.js"></script></body></html>`);
 await rm('out/page-render.mjs');
 const document = await readFile('out/index.html','utf8');
 if(!document.includes('Una Navidad') || !document.includes('<form') || !document.includes('id="inscripcion"')) throw new Error('Static page verification failed');
